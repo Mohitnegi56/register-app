@@ -1,6 +1,6 @@
 # Java Register Application & Management System
 
-A full-fledged, standalone Desktop Application written in **Pure Java (JDK 25)** using Java Swing. Built with modern dark/light aesthetic styling, PBKDF2 password hashing, role-based access control, file persistence, user administration, and an integrated electronics Resistor Color Code calculator.
+A full-fledged, standalone Desktop Application written in **Java (JDK 21 LTS Compatible)** using Java Swing. Built with modern dark/light aesthetic styling, PBKDF2 password hashing, role-based access control, file persistence, user administration, Maven support, and an integrated electronics Resistor Color Code calculator.
 
 ---
 
@@ -12,9 +12,19 @@ Double-click `run.bat` or run in terminal:
 java -jar RegisterApp.jar
 ```
 
-### Option 2: Compile & Run from Source
+### Option 2: Build and Run with Maven (JDK 21)
 ```cmd
-javac -d bin -sourcepath src src/com/app/Main.java
+mvn clean package
+java -jar target/RegisterApp.jar
+```
+Or run directly:
+```cmd
+mvn exec:java
+```
+
+### Option 3: Compile with JDK 21 release flag
+```cmd
+javac --release 21 -d bin -sourcepath src src/com/app/Main.java
 java -cp bin com.app.Main
 ```
 
